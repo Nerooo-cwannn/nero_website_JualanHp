@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORTEIZ</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f8f8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            background: #007bff;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #fce4ec;
+        }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .checkout-form {
+      display: none;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <font size="9"><b><marquee scrollamount="15" behavior="alternate">CORTEIZ</marquee></b></font>
+  </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="galeri.html">Photo shoot</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+  <section class="products" id="productList">
+    <!-- Produk Hoodie -->
+  </section>
+
+  <section class="checkout-form" id="checkoutForm">
+    <h2>Form Checkout</h2>
+    <form id="formCheckout">
+      <input type="text" placeholder="Nama Lengkap" required>
+      <input type="password" placeholder="Password" required>
+      <input type="text" placeholder="Kontak (No HP)" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="RT/RW" required>
+      <input type="text" placeholder="Nama Jalan & No Rumah" required>
+      <input type="text" placeholder="Kota / Kabupaten" required>
+      <input type="text" placeholder="Provinsi" required>
+      <input type="text" placeholder="Kode Pos" required>
+      <select required>
+        <option value="">Pilih Metode Pembayaran</option>
+        <option>Transfer Bank</option>
+        <option>COD (Bayar di Tempat)</option>
+        <option>E-Wallet (Dana, OVO, GoPay)</option>
+        <option>Kartu Kredit</option>
+      </select>
+      <button type="submit">Konfirmasi Pesanan</button>
+    </form>
+  </section>
+
+<p align="center">Copyright &copy; 2025, CRTZRTW.</p>
+  <script>
+    // Daftar produk hoodie
+    const products = [
+      { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "1.jpg" },
+      { nama: "ISLAND PUFF PRINT ZIP HOODIE - [BLACK]", harga: 265000, img: "2.jpg" },
+      { nama: "OG ALCATRAZ ITALIA HOODIE - [BLACK]", harga: 279000, img: "3.jpg" },
+      { nama: "ALLSTARZ ITALIA HOODIE - [WHITE]", harga: 295000, img: "4.jpg" },
+      { nama: "ISLAND PUFF PRINT ZIP HOODIE - [ARCTIC CAMO]", harga: 310000, img: "5.jpg" },
+      { nama: "BOLO DOWN JAKET - [TRIPLE BLACK]", harga: 299000, img: "6.jpg" },
+      { nama: "BOLO LITE ALPHA DOWN JAKET - [NAVY]", harga: 270000, img: "7.jpg" },
+      { nama: "ELITEWORK™️ WATERPROOF SHELL JACKET V2 - [BLACK]", harga: 285000, img: "8.jpg" },
+      { nama: "ELITEWORK™️ WATERPROOF SHELL JACKET - [BLUE]", harga: 300000, img: "9.jpg" },
+      { nama: "ELITEWORK™️ WATERPROOF SHELL JACKET - [ORANGE]", harga: 350000, img: "10.jpg" },
+      { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "11.jpg" },
+    { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "12.jpg" },
+    { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "13.jpg" },
+      { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "14.jpg" },
+     { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "15.jpg" }
+    ];
+
+    const productList = document.getElementById("productList");
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product";
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.nama}">
+        <h3>${p.nama}</h3>
+        <p>Harga: Rp ${p.harga.toLocaleString()}</p>
+        <button onclick="beli('${p.nama}', ${p.harga})">Beli Sekarang</button>
+      `;
+      productList.appendChild(card);
+    });
+
+    function beli(nama, harga) {
+      checkoutForm.style.display = "block";
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    document.getElementById("formCheckout").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Pesanan Anda berhasil dikirim! Terima kasih telah berbelanja di CORTEIZ.");
+      sessionStorage.removeItem("isLoggedIn");
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>

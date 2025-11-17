@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toko Furniture — SimpleStore</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#ffffff;--muted:#6b7280;--primary:#0f62fe}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:var(--bg); color:#111}
+    header{background:linear-gradient(90deg,#ffffff 0%, #f8fafc 100%);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:10;border-bottom:1px solid #e6eef8}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:18px;margin:0}
+    .controls{display:flex;gap:8px;align-items:center}
+    .search{padding:8px 12px;border-radius:8px;border:1px solid #d1e3fb;background:#fff;min-width:220px}
+    main{max-width:1100px;margin:28px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:10px}
+    .thumb{height:160px;border-radius:8px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .title{font-weight:600;font-size:15px}
+    .price{font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .btn{padding:8px 10px;border-radius:8px;border:0;background:var(--primary);color:#fff;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #e6eef8;color:#111}
+    .cart-panel{position:fixed;right:20px;top:80px;width:320px;background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.15);padding:14px;max-height:70vh;overflow:auto}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef4ff}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    footer{max-width:1100px;margin:30px auto;padding:16px;color:var(--muted);text-align:center}
+    @media(max-width:640px){.controls{flex-direction:column;align-items:stretch}.search{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">TF</div>
+      <div>
+        <h1>Toko Furniture</h1>
+        <div class="muted">Koleksi furnitur berkualitas — furniture rumah & kantor</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" class="search" placeholder="Cari produk (Sofa, Meja, dll)" />
+      <button id="toggleCart" class="btn">Keranjang (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="muted">Produk Unggulan</h2>
+      <div id="productGrid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <aside id="cartPanel" class="cart-panel" style="display:none" aria-hidden="true">
+    <h3>Keranjang Anda</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div class="muted">Total:</div>
+      <div id="cartTotal" style="font-weight:700">Rp 0</div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button id="checkoutBtn" class="btn">Checkout</button>
+      <button id="clearCart" class="btn ghost">Kosongkan</button>
+    </div>
+  </aside>
+
+  <footer>
+    © <span id="year"></span> Toko Furniture — dibuat dengan ❤️
+  </footer>
+
+  <script>
+    // Data produk
+    const products = [
+      {id:1,name:'Sofa Minimalis 3-Seater',price:4200000,category:'Ruang Tamu',desc:'Sofa empuk dengan rangka kayu solid.',imageUrl:'https://picsum.photos/seed/sofa1/600/400'},
+      {id:2,name:'Meja Makan Kayu',price:3500000,category:'Ruang Makan',desc:'Meja makan 6 kursi, finishing natural.',imageUrl:'https://picsum.photos/seed/table1/600/400'},
+      {id:3,name:'Lemari Pakaian 2 Pintu',price:2900000,category:'Kamar Tidur',desc:'Lemari bergaya modern, banyak ruang.',imageUrl:'https://picsum.photos/seed/wardrobe1/600/400'},
+      {id:4,name:'Rak TV Minimalis',price:850000,category:'Ruang Tamu',desc:'Rak televisi dengan laci penyimpanan.',imageUrl:'https://picsum.photos/seed/rack1/600/400'},
+      {id:5,name:'Kursi Kantor Ergonomis',price:1200000,category:'Kantor',desc:'Kursi kantor dengan sandaran nyaman.',imageUrl:'https://picsum.photos/seed/chair1/600/400'},
+    ];
+
+    const formatIDR = v => 'Rp ' + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    const grid = document.getElementById('productGrid');
+
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb"><img src="${p.imageUrl}" alt="${p.name}" loading="lazy"/></div>
+          <div class="meta">
+            <div>
+              <div class="title">${p.name}</div>
+              <div class="muted">${p.category}</div>
+            </div>
+            <div class="price">${formatIDR(p.price)}</div>
+          </div>
+          <div class="muted" style="font-size:13px">${p.desc}</div>
+          <div style="display:flex;gap:8px;margin-top:auto">
+            <button class="btn" data-id="${p.id}">Tambah ke Keranjang</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    const CART_KEY = 'simplestore_cart_v1';
+    function loadCart(){
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    let cart = loadCart();
+    const saveCart = c => localStorage.setItem(CART_KEY, JSON.stringify(c));
+
+    function cartCount(){ return Object.values(cart).reduce((s,i)=>s+i.qty,0); }
+
+    function updateCartUI(){
+      document.getElementById('cartCount').textContent = cartCount();
+      const itemsWrap = document.getElementById('cartItems');
+      itemsWrap.innerHTML = '';
+      let total = 0;
+      Object.values(cart).forEach(item=>{
+        total += item.qty * item.price;
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          <img src="${item.imageUrl}" alt="${item.name}"/>
+          <div style="flex:1">
+            <div style="font-weight:600">${item.name}</div>
+            <div class="muted">${formatIDR(item.price)} x ${item.qty}</div>
+          </div>
+          <button class="btn ghost" data-remove="${item.id}">Hapus</button>
+        `;
+        itemsWrap.appendChild(el);
+      });
+      document.getElementById('cartTotal').textContent = formatIDR(total);
+      saveCart(cart);
+    }
+
+    document.body.addEventListener('click', e=>{
+      const t = e.target;
+      if(t.dataset.id){
+        const id = Number(t.dataset.id);
+        const p = products.find(x=>x.id===id);
+        if(p){
+          if(cart[id]) cart[id].qty++;
+          else cart[id] = {...p, qty:1};
+          updateCartUI();
+        }
+      }
+      if(t.dataset.remove){
+        delete cart[t.dataset.remove];
+        updateCartUI();
+      }
+    });
+
+    document.getElementById('toggleCart').addEventListener('click', ()=>{
+      const panel = document.getElementById('cartPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('clearCart').addEventListener('click', ()=>{
+      if(confirm('Kosongkan keranjang?')){ cart = {}; updateCartUI(); }
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      if(cartCount()===0){ alert('Keranjang kosong!'); return; }
+      const summary = Object.values(cart)
+        .map(i=>`${i.name} x ${i.qty} = ${formatIDR(i.qty*i.price)}`)
+        .join('\n');
+      alert(`Terima kasih!\n\nRingkasan pesanan:\n${summary}\n\nTotal: ${document.getElementById('cartTotal').textContent}`);
+      cart = {};
+      updateCartUI();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts(products);
+    updateCartUI();
+  </script>
+</body>
+</html>

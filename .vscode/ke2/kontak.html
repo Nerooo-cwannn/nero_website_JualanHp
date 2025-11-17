@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kontak — CORTEIZ</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--muted:#6b7280;--primary:#0f62fe}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#fff,#f8fafc);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6eef8}
+    main{max-width:900px;margin:28px auto;padding:0 16px}
+    .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    input,textarea,select{width:100%;padding:10px;margin-top:8px;border:1px solid #e6eef8;border-radius:8px}
+    button{margin-top:12px;padding:10px 14px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--primary),#06b6d4);color:#fff;cursor:pointer}
+    footer{max-width:1100px;margin:30px auto;padding:8px;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff">CR</div>
+      <div>
+        <h1 style="margin:0">Kontak CORTEIZ</h1>
+        <div style="font-size:13px;color:#6b7280">Hubungi kami untuk pertanyaan & kerjasama</div>
+      </div>
+    </div>
+    <div><a href="index.html" style="color:var(--primary);text-decoration:none">Kembali</a></div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Hubungi Kami</h2>
+      <p class="muted">Email: support@corteiz.example • WA: +62 812-3456-7890</p>
+
+      <form id="contactForm">
+        <label>Nama</label>
+        <input id="cname" required>
+
+        <label>Email</label>
+        <input id="cemail" type="email" required>
+
+        <label>Pertanyaan / Pesan</label>
+        <textarea id="cmsg" rows="5" required></textarea>
+
+        <button type="submit">Kirim Pesan</button>
+      </form>
+      <div id="contactResult" style="margin-top:12px;color:green"></div>
+    </div>
+  </main>
+
+  <footer>© <span id="yearK"></span> CORTEIZ — All rights reserved</footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmsg').value.trim();
+      if(!name||!email||!msg){ alert('Mohon isi semua kolom.'); return; }
+      document.getElementById('contactResult').textContent = 'Terima kasih, pesan Anda telah terkirim.';
+      this.reset();
+    });
+    document.getElementById('yearK').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

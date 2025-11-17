@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>neroooo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #12e1de;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #07e497, #10b6f2);
+      color: rgb(255, 255, 255);
+      text-align: center;
+      padding: 25px 10px;
+      box-shadow: 0 3px 10px rgb(0, 0, 0);
+    }
+    header h1 { margin: 0; font-size: 2.2rem; }
+    header p { font-size: 1rem; margin-top: 5px; opacity: 0.9; }
+    #login-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #04c8eb, #0ae666);
+    }
+    .login-box {
+      background: #cbf1f1;
+      padding: 40px 35px;
+      border-radius: 30px;
+      box-shadow: 0 5px 20px rgba(10, 10, 10, 0.2);
+      text-align: center;
+      width: 320px;
+    }
+    .login-box h2 { margin-bottom: 20px; color: #333; }
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      outline: none;
+      font-size: 1rem;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: linear-gradient(90deg, #1f8b4c, #70b6cd);
+      color: white;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-box button:hover {
+      background: linear-gradient(90deg, #4384a7, #4abc94);
+    }
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: none; }
+    .search-bar { display: flex; justify-content: center; margin-bottom: 30px; }
+    .search-bar input {
+      width: 70%;
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .search-bar input:focus {
+      border-color: #00ff8c;
+      box-shadow: 0 0 6px rgba(0, 255, 157, 0.5);
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 25px;
+    }
+    .product {
+      background: rgb(255, 255, 255);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product:hover { transform: translateY(-6px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .product img { width: 100%; height: 220px; object-fit: cover; }
+    .product-info { padding: 15px; }
+    .product-info h3 { margin: 0 0 5px; font-size: 1.1rem; color: #111; }
+    .specs { font-size: 0.85rem; color: #555; margin: 5px 0; line-height: 1.5; }
+    .price { font-size: 1.2rem; color: #66e0e2; font-weight: bold; margin: 10px 0; }
+    .product button {
+      width: 100%;
+      border: none;
+      background: linear-gradient(90deg, #00ffe5, #8067a9);
+      color: rgb(255, 255, 255);
+      padding: 10px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+    .product button:hover { background: linear-gradient(90deg, #8267ad, #007bff); }
+    #cart {
+      background: white;
+      padding: 20px;
+      margin-top: 50px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    #cart h2 { margin-top: 0; color: #111; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+    }
+    .total {
+      text-align: right;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #111;
+    }
+    footer {
+      background: #04ff00;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      display: none;
+    }
+   
+
+    .font4 {
+      font-family: 'Josefin Sans', monospace;
+      color: #2a9d8f;
+    }
+
+     .font5 {
+      font-family: '', monospace;
+      color: #2a9d8f;
+    }
+    .font32 {font-family: 'Zilla Slab', serif;}
+    .font37 {font-family: 'Patrick Hand', cursive;}
+  </style>
+</head>
+<body>
+  <div id="login-page">
+    <div class="login-box">
+      <h2 class="font37">🔐 Login ke My Shop</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="login-btn"><div class="font37">Login</div></button>
+      <p style="font-size: 0.85rem; margin-top: 10px; color: #555;">
+        <div class="font37">Gunakan  my akun aja: <b>nero</b> / <b>123</b></div>
+      </p>
+    </div>
+  </div>
+
+  <header id="main-header" style="display:none;">
+    <h1 class="font37"><font color="">📱 neroo shop</font></h1>
+    <p class="font37">welcome to my cell phone shop!!!<span id="user-name"></span>!</p>
+  </header>
+
+  <div class="container" id="shop-container">
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search handphone...">
+    </div>
+
+    <div class="products" id="product-list"></div>
+
+    <div id="cart">
+      <h2>🛒 Keranjang Belanja</h2>
+      <div id="cart-items"></div>
+      <div class="total" id="cart-total">Total: Rp 0</div>
+      <button id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+ 
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const users = [{ username: "nero", password: "123" }];
+    const loginPage = document.getElementById("login-page");
+    const loginBtn = document.getElementById("login-btn");
+    const shopContainer = document.getElementById("shop-container");
+    const mainHeader = document.getElementById("main-header");
+    const userNameDisplay = document.getElementById("user-name");
+
+    loginBtn.addEventListener("click", function() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const validUser = users.find(u => u.username === user && u.password === pass);
+      if (validUser) {
+        loginPage.style.display = "none";
+        shopContainer.style.display = "block";
+        mainHeader.style.display = "block";
+        userNameDisplay.textContent = user;
+      } else {
+        alert("Username atau password salah!");
+      }
+    });
+
+    const products = [
+      { id: 1, name: "iPhone 15 Pro Max", price: 23999000, img: "Iphone.jpg", specs: "Chip A17 Pro, Layar 6.7, Kamera Utama 48MP,Ultra-wide 12MP,Telefoto 12MP,Kamera depan 12MP,ROM 256/512/1 TB, RAM 8GB" },
+      { id: 2, name: "Samsung Galaxy S24 Ultra", price: 20999000, img: "Samsung.jpg", specs: "Layar 6,8 inci Dynamic LTPO AMOLED 2X,200MP utama, 50 MP, 12 MP telefoto, kamera depan 12MP,Snapdragon 8 Gen 3, Kamera 200MP,ROM 256/512/1 TB,RAM 12GB" },
+      { id: 3, name: "Xiaomi 14 Ultra", price: 14999000, img: "Xiomi.jpg", specs: "LTPO AMOLED 6,73 inci,Snapdragon 8 Gen 3,5.000 mAh,semua Kamera belakang 50MP,Kamera depan 32MP,ROM 256/1 TB, RAM 12GB" },
+      { id: 4, name: "OPPO Reno11 Pro", price: 8999000, img: "Oppo.jpg", specs: "Layar 6,1 inci panel OLED lengkung, 120 hingga 240HZ,Mediatek Dimensity 8200, ROM 512GB, RAM 12GB,Belakang 50MP Depan 32MP, 4.600mAh" },
+      { id: 5, name: "Vivo V30 Pro", price: 7999000, img: "Vivo.jpg", specs: "AMOLED 6.78 inci,120 Hz,MediaTek Dimensity 8200,Kamera ZEISS 50MP,ROM 512GB, RAM 12GB,5.000 mAh" },
+      { id: 6, name: "Realme GT 6", price: 6999000, img: "Realme.jpg", specs: "ROM 256GB,RAM 12GB,Snapdragon 8s Gen 3, Layar AMOLED LTPO 6.78 inci 120Hz,touch sampling rate 360 Hz,5.500 mAh," },
+      { id: 7, name: "Infinix Zero 30 5G", price: 4999000, img: "Infinix.jpg", specs: "AMOLED 6.78,MediaTek Dimensity 8020,Kamera 108MP,ROM 256 GB, RAM 12GB,5.000 mAh, belakang Utama 108MP,ultra-wide 13MP,Depth sensor 2MP,depan 50MP," },
+      { id: 8, name: "ASUS ROG Phone 8", price: 17999000, img: "ROG.jpg", specs: "6,78 inci Flexible AMOLED,Snapdragon 8 Gen 3 dengan GPU andreno 750,utama 50MP,telepoto 32MP + ultrawide 13MP Camera 32MP, Gaming Mode, ROM 256,RAM 16GB,5.500 mAh" },
+      { id: 9, name: "Google Pixel 8 Pro", price: 16999000, img: "google.jpg", specs: "LTPO OLED 6,7 inci,Tensor G3(4nm),5.050 mAh, Kamera 50MP, Android 15,ROM 128/256/512/1TB,RAM 12" },
+      { id: 10, name: "Nothing Phone 2", price: 11999000, img: "nothing.jpg", specs: "LTPO OLED 6,7 inci,Snapdragon 8+ Gen 1, LED Glyph,ROM 512, RAM 12GB,utama 50MP + ultrawide 50MP depan 32MP,4.700 mAh" },
+      { id: 11, name: "Infinix Note 30 Pro", price: 2900000, img: "Note 30.jpg", specs: "AMOLED 6,78 inci,MediaTek Helio G99, baterai 5000 mAh, RAM 8~16 GB,ROM 256,kamera utama 108 MP + 2 MP depan 32 MP" },
+      { id: 12, name: "POCO X7 Pro", price: 4999000, img: "POCO.jpg", specs: "AMOLED(CrystalRes 1.5k)6,67 inci,MediaTek Dimensity 8400 Ultra, Baterai 6000 mAh,ROM 512, RAM 12GB,belakang/utama 50MP + 8MP ultra-wide,depan 20 MP" },
+    ];
+
+    const cart = [];
+    const productList = document.getElementById("product-list");
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+    const search = document.getElementById("search");
+
+    function displayProducts(list) {
+      productList.innerHTML = "";
+      list.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <div class="specs">${p.specs}</div>
+            <div class="price">Rp ${p.price.toLocaleString()}</div>
+            <button onclick="addToCart(${p.id})">Tambah ke Keranjang</button>
+          </div>
+        `;
+        productList.appendChild(div);
+      });
+    }
+    displayProducts(products);
+
+    search.addEventListener("input", e => {
+      const keyword = e.target.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(keyword));
+      displayProducts(filtered);
+    });
+
+    window.addToCart = function(id) {
+      const p = products.find(x => x.id === id);
+      const item = cart.find(x => x.id === id);
+      if (item) item.qty++;
+      else cart.push({ ...p, qty: 1 });
+      updateCart();
+    }
+
+    function updateCart() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `<span>${item.name} x${item.qty}</span><span>Rp ${(item.price * item.qty).toLocaleString()}</span>`;
+        cartItems.appendChild(div);
+      });
+      cartTotal.textContent = `Total: Rp ${total.toLocaleString()}`;
+    }
+
+  
+    document.getElementById("checkout-btn").addEventListener("click", function() {
+      if (cart.length === 0) return alert("Keranjang masih kosong!");
+
+      const formHTML = `
+        <div id="checkout-form" style="
+          position: fixed; top:0; left:0; width:100%; height:100%; 
+          background: rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center;">
+          <div style="background:white; padding:25px; border-radius:15px; width:400px; max-height:90vh; overflow:auto;">
+            <h2 style="text-align:center;">🧾 Form Checkout</h2>
+            <form id="formData">
+              <label>Nama:</label><input type="text" name="nama" required><br>
+              <label>Password:</label><input type="password" name="password" required><br>
+              <label>Kontak:</label><input type="text" name="kontak" required><br>
+              <label>Email:</label><input type="email" name="email" required><br>
+              <label>RT/RW:</label><input type="text" name="rtrw"><br>
+              <label>Nama Jalan:</label><input type="text" name="jalan"><br>
+              <label>Nomor Rumah:</label><input type="text" name="nomorRumah"><br>
+              <label>Kota/Kabupaten:</label><input type="text" name="kota" required><br>
+              <label>Provinsi:</label><input type="text" name="provinsi" required><br>
+              <label>Kode Pos:</label><input type="text" name="kodepos" required><br>
+              <label>Metode Pembayaran:</label>
+              <select name="pembayaran" required>
+                <option value="">Pilih</option>
+                <option>Transfer Bank</option>
+                <option>COD</option>
+                <option>E-Wallet (OVO/DANA/GoPay)</option>
+                <option>Kartu Kredit</option>
+              </select><br><br>
+              <button type="submit" style="background:#4CAF50;color:white;padding:10px;width:100%;border:none;border-radius:8px;">Kirim Pesanan</button>
+              <button type="button" id="cancel" style="margin-top:8px;background:#e74c3c;color:white;padding:10px;width:100%;border:none;border-radius:8px;">Batal</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.body.insertAdjacentHTML("beforeend", formHTML);
+
+      document.getElementById("cancel").onclick = () => {
+        document.getElementById("checkout-form").remove();
+      };
+
+      document.getElementById("formData").onsubmit = (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        const nama = form.get("nama");
+        const metode = form.get("pembayaran");
+        alert(`✅ Pesanan atas nama  neroo${nama} berhasil dikirim!\nMetode pembayaran: ${metode}`);
+        document.getElementById("checkout-form").remove();
+        cart.length = 0;
+        updateCart();
+      };
+    });
+  });
+</script>
+
+</body>
+</html>

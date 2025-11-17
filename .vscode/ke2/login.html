@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login | CORTEIZ</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--muted:#6b7280;--primary:#0f62fe}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg); color:#111}
+    .card{width:360px; background:var(--card); padding:22px; border-radius:12px; box-shadow:0 8px 30px rgba(2,6,23,0.08); text-align:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;margin:0 auto 12px}
+    h1{margin:6px 0 12px;font-size:20px}
+    label{display:block;text-align:left;font-size:13px;margin-top:10px;color:var(--muted)}
+    input{width:100%;padding:10px;margin-top:6px;border:1px solid #e6eef8;border-radius:8px}
+    button{width:100%;padding:10px;margin-top:14px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--primary),#06b6d4);color:#fff;font-weight:600;cursor:pointer}
+    .note{font-size:13px;color:var(--muted);margin-top:10px}
+    a.link{color:var(--primary);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="logo">CR</div>
+    <h1>CORTEIZ — Login</h1>
+
+    <form id="loginForm">
+      <label for="u">Username</label>
+      <input id="u" name="username" type="text" placeholder="Masukkan username" required>
+
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" placeholder="Masukkan password" required>
+
+      <button type="submit">Masuk</button>
+    </form>
+
+    <div class="note">Gunakan akun demo: <b>1</b> / <b>1</b></div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const u = document.getElementById('u').value.trim();
+      const p = document.getElementById('p').value.trim();
+      if(u === '1' && p === '1'){
+        sessionStorage.setItem('isLoggedIn','true');
+        alert('Login berhasil — Selamat datang!');
+        location.href = 'index.html';
+      } else {
+        alert('Username atau password salah.');
+      }
+    });
+  </script>
+</body>
+</html>

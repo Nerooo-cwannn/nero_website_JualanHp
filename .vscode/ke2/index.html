@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORTEIZ Store</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 32px;
+      letter-spacing: 2px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      background: #007bff;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #e0f0ff;
+    }
+
+    /* Pencarian */
+    .search-box {
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      background-color: #f8f8f8;
+    }
+
+    .search-box input {
+      width: 60%;
+      padding: 10px;
+      border: 2px solid #007bff;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product {
+      background-color: #fff;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.05);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      border-color: #007bff;
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart {
+      text-align: center;
+      margin: 10px;
+      background: #007bff;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      display: inline-block;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Checkout & keranjang */
+    .checkout-form, .cart-section {
+      display: none;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 20px auto;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1.5px solid #007bff;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+
+    /* Animasi kecil di tombol */
+    .added {
+      background-color: #00c853 !important;
+      transition: background-color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <b><marquee scrollamount="12" behavior="alternate">CORTEIZ - Hoodie Store</marquee></b>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="galeri.html">Photoshoot</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="login.html" onclick="logout()">Logout</a>
+  </nav>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari hoodie favorit kamu...">
+  </div>
+
+  <div align="center">
+    <span class="cart" onclick="bukaKeranjang()">🛒 Lihat Keranjang (<span id="cartCount">0</span>)</span>
+  </div>
+
+  <section class="products" id="productList"></section>
+
+  <section class="cart-section" id="cartSection">
+    <h2>Keranjang Belanja</h2>
+    <ul id="cartItems"></ul>
+    <button onclick="bukaCheckout()">Lanjut ke Checkout</button>
+  </section>
+
+  <section class="checkout-form" id="checkoutForm">
+    <h2>Form Checkout</h2>
+    <form id="formCheckout">
+      <input type="text" placeholder="Nama Lengkap" required>
+      <input type="text" placeholder="No HP" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Alamat Lengkap" required>
+      <select required>
+        <option value="">Pilih Pembayaran</option>
+        <option>Transfer Bank</option>
+        <option>COD</option>
+        <option>E-Wallet</option>
+      </select>
+      <button type="submit">Konfirmasi Pesanan</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 CORTEIZ Store. All rights reserved.
+  </footer>
+
+  <script>
+    const products = [
+       { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "1.jpg" },
+      { nama: "ISLAND PUFF PRINT ZIP HOODIE - [BLACK]", harga: 265000, img: "2.jpg" },
+      { nama: "OG ALCATRAZ ITALIA HOODIE - [BLACK]", harga: 279000, img: "3.jpg" },
+      { nama: "ALLSTARZ ITALIA HOODIE - [WHITE]", harga: 295000, img: "4.jpg" },
+      { nama: "ISLAND PUFF PRINT ZIP HOODIE - [ARCTIC CAMO]", harga: 310000, img: "5.jpg" },
+      { nama: "BOLO DOWN JAKET - [TRIPLE BLACK]", harga: 299000, img: "6.jpg" },
+      { nama: "BOLO LITE ALPHA DOWN JAKET - [NAVY]", harga: 270000, img: "7.jpg" },
+      { nama: "ELITEWORK™️ WATERPROOF SHELL JACKET V2 - [BLACK]", harga: 285000, img: "8.jpg" },
+      { nama: "ELITEWORK™️ WATERPROOF SHELL JACKET - [BLUE]", harga: 300000, img: "9.jpg" },
+      { nama: "ELITEWORK™️ WATERPROOF SHELL JACKET - [ORANGE]", harga: 350000, img: "10.jpg" },
+      { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "11.jpg" },
+    { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "12.jpg" },
+    { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "13.jpg" },
+      { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "14.jpg" },
+     { nama: "ALCATRAZ HOODIE 2025 - [BLACK]", harga: 250000, img: "15.jpg" }
+    ];
+
+    const productList = document.getElementById("productList");
+    const cartSection = document.getElementById("cartSection");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const searchInput = document.getElementById("searchInput");
+
+    let cart = [];
+
+    function renderProducts(list) {
+      productList.innerHTML = "";
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product";
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.nama}">
+          <h3>${p.nama}</h3>
+          <p><b>Rp ${p.harga.toLocaleString()}</b></p>
+          <button onclick="tambahKeranjang(this, '${p.nama}', ${p.harga})">+ Keranjang</button>
+        `;
+        productList.appendChild(card);
+      });
+    }
+    renderProducts(products);
+
+    function tambahKeranjang(btn, nama, harga) {
+      cart.push({ nama, harga });
+      cartCount.textContent = cart.length;
+      btn.textContent = "✔ Masuk";
+      btn.classList.add("added");
+      setTimeout(() => {
+        btn.textContent = "+ Keranjang";
+        btn.classList.remove("added");
+      }, 1000);
+    }
+
+    function bukaKeranjang() {
+      cartSection.style.display = "block";
+      checkoutForm.style.display = "none";
+      cartItems.innerHTML = cart.map(c => `<li>${c.nama} - Rp ${c.harga.toLocaleString()}</li>`).join("");
+    }
+
+    function bukaCheckout() {
+      if (cart.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+      }
+      cartSection.style.display = "none";
+      checkoutForm.style.display = "block";
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    document.getElementById("formCheckout").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Pesanan berhasil dikirim! Terima kasih telah berbelanja di CORTEIZ 💙");
+      cart = [];
+      cartCount.textContent = 0;
+      checkoutForm.style.display = "none";
+    });
+
+    searchInput.addEventListener("input", e => {
+      const keyword = e.target.value.toLowerCase();
+      const filtered = products.filter(p => p.nama.toLowerCase().includes(keyword));
+      renderProducts(filtered);
+    });
+  </script>
+</body>
+</html>
